@@ -46,7 +46,7 @@ if (s.regionMatches(0, s, n - length, length)) {
 With Java 11 or newer:
 
 ```sh
-java LongestPrefixSuffix.java
+java string-matching/non-overlapping-prefix-suffix/LongestPrefixSuffix.java
 ```
 
 The runner checks the examples and throws an `AssertionError` if any result differs from the expected length.

@@ -198,7 +198,7 @@ O(n).
 - count first, then record ← the order matters
 - same trick for "longest subarray with sum k" → store the first index instead of a count
 
-See [README.md](README.md) for the full walkthrough of this one.
+See [README.md](prefix-sum/0560-subarray-sum-equals-k/README.md) for the full walkthrough of this one.
 
 ---
 
@@ -244,7 +244,7 @@ Time **O(amount × coins.length)**, space **O(amount)**. Uses `java.util.Arrays`
 - Taking the largest coin first can fail: `[1,3,4]`, amount `6` → `3 + 3` uses `2` coins, but `4 + 1 + 1` uses `3`.
 - For **counting combinations** instead of minimizing coins, the recurrence and loop order need separate care.
 
-See [CoinChange.java](CoinChange.java) for the same recurrence using a map.
+See [CoinChange.java](dynamic-programming/0322-coin-change/CoinChange.java) for the same recurrence using a map.
 
 ---
 
@@ -323,7 +323,7 @@ Time **O(V + E log(E + 1))**, space **O(V + E)** for this heap implementation, w
 - Network Delay Time asks when **all** nodes are reached, so return the **maximum of the shortest arrival times**, or `-1` if any node is unreachable.
 - Negative weights break Dijkstra's guarantee. The `int` distances above fit this problem's bounds; use `long` when path sums may overflow.
 
-See [NetworkDelayTime.java](NetworkDelayTime.java) for the full solution.
+See [NetworkDelayTime.java](dijkstra/0743-network-delay-time/NetworkDelayTime.java) for the full solution.
 
 ---
 

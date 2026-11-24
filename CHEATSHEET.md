@@ -236,7 +236,8 @@ Time **O(amount × coins.length)**, space **O(amount)**. Uses `java.util.Arrays`
 🧠 When: repeated subproblems, "minimum / maximum / number of ways" with a reusable state.
 
 - Define the **state**, **base case**, and **transition** before writing loops.
-- Here: `dp[value] = min(dp[value - coin] + 1)` over reachable remainders.
+  - **Climbing Stairs** (take 1 or 2 steps): state `dp[i]` = ways to reach stair `i`; base `dp[0] = dp[1] = 1`; transition `dp[i] = dp[i - 1] + dp[i - 2]` (the last move takes 1 or 2 steps).
+  - **Coin Change**: state `dp[value]` = minimum coins to make `value`; base `dp[0] = 0`; transition = minimum `dp[value - coin] + 1` over reachable remainders (choose the last coin, then add it to the smaller answer).
 - Coins must be **positive**, so each remainder is smaller and already computed.
 - Coins can be reused without limit; each amount considers every denomination again.
 - Skip impossible states before adding `1`; adding to `Integer.MAX_VALUE` overflows.
@@ -254,6 +255,24 @@ See [CoinChange.java](CoinChange.java) for the same recurrence using a map.
 🔑 Idea: Explore the earliest known arrival first → improve routes to its neighbors.
 
 Nodes are numbered `1..n`. An edge `[u,v,w]` goes from `u` to `v` with travel time `w`.
+
+`times`, `n`, and `k` are inputs supplied by LeetCode through this method:
+
+```java
+public int networkDelayTime(int[][] times, int n, int k) {
+    // solution below goes here
+}
+```
+
+For the example above, the inputs are:
+
+```java
+int[][] times = {{2, 1, 1}, {2, 3, 1}, {3, 4, 1}};
+int n = 4; // number of nodes
+int k = 2; // starting node
+```
+
+Each row is `{from, to, travelTime}`: `{2, 1, 1}` means **node 2 → node 1 takes 1 unit of time**. In a standalone program, define these inputs yourself and pass them to the method.
 
 ```java
 List<List<int[]>> graph = new ArrayList<>();

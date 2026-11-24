@@ -28,23 +28,39 @@ public class PalindromeNumber {
             return false;
         }
 
-        // USE STRING
+        // A. USE STRING
         String xStr = Integer.toString(x);
-
         // split by half
         int half = (xStr.length() + 1) / 2;
         String head = xStr.substring(0, half);
         String tail = xStr.substring(half, xStr.length());
         String reversed = new StringBuilder(tail).reverse().toString();
-
         // map head and tail -> T/F
         return head.equals(reversed);
 
-        // NOT USE STRING
-        // Remember past -> hashmap? or DP?
-        // idx and num matters
-        // truehashset -> {idx -> num}, falsehashSet
-        // match したら return true
+
+        // B. NOT USE STRING
+        // two pointers?
+        int len = 0;
+        for (int temp = x; temp > 0; temp /= 10) {
+            len++;
+        }
+        int[] xArr = new int[len];
+        for (int i = len - 1; i >= 0; i--) {
+            xArr[i] = x % 10;
+            x /= 10;
+        }
+
+        int l = 0, r = xArr.length - 1;
+        // 1221. 12321
+        while (l < r) {
+            if (xArr[l] != xArr[r]) {
+                return false;
+            }
+            l++;
+            r--;
+        }
+        return true;
     }
 
     public static void main(String[] args) {

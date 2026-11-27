@@ -135,7 +135,7 @@ while (l < r) {
 
     if (height[l] < height[r]) l++;
     else r--;
-}
+
 ```
 
 O(n).
@@ -194,6 +194,16 @@ O(n).
 - "count subarrays with sum = k"
 - ✅ works with **negative numbers** (unlike the usual sum-based variable sliding window)
 - rule: `sum of nums[a..b] = prefix[b] - prefix[a-1]`
+- sum[b] は、配列の先頭から b までの合計です。欲しいのは a から b までの合計なので、a の手前までの合計 sum[a - 1] を引きます。
+たとえば nums = [2, 4, 3] で、`[4, 3]` の合計を求めるとします。
+
+    ```text
+  先頭から 3 まで     2 + 4 + 3 = 9  ← sum[b]
+  4 の手前まで        2         = 2  ← sum[a - 1]
+  引き算すると            4 + 3 = 7  ← k
+  ```
+    
+    ループでは、これを逆向きに考えます。`3` にたどり着いたとき、今の sum は 9。合計が `k = 7` になる区間を探すなら、「**9 から何を引けば 7 になる？**」 と考えます。答えは `2` なので、過去に累積和が `2` だった回数を `freq.getOrDefault(sum - k, 0)` で調べます。この例では、`2` は最初の要素を読んだ直後に一度出ているので、その次の 4 から始まる区間 `[4, 3]` が一つ見つかります。
 - **broader family**: range sum queries, 2D prefix sums, difference arrays → no map needed
 - count first, then record ← the order matters
 - same trick for "longest subarray with sum k" → store the first index instead of a count

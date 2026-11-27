@@ -19,8 +19,33 @@
  */
 public class LongestPalindromicSubstring {
     public static String longestPalindrome(String s) {
-        // TODO: Implement your solution here.
-        throw new UnsupportedOperationException("Your turn: implement this method");
+        // two pointers?
+        // add + 1 b4 `/ 2`?
+        if (s.length() == 1) {
+            return s;
+        }
+        char[] charArray = s.toCharArray();
+
+        int half = (s.length() + 1) / 2;
+        int left = half - 1, right = half;
+        StringBuilder pelArr = new StringBuilder();
+        // babad
+        // b, a
+        while (left >= 0 && right <= s.length() - 1) {
+            pelArr.insert(0, charArray[left]);
+            pelArr.insert(pelArr.length() - 1, charArray[right]);
+
+            System.out.println(pelArr.toString());
+
+            // int half2 = (pelArr.length() + 1) / 2;
+            // String head = pelArr.substring(0, half2);
+            // String tail = pelArr.substring(half, pelArr.length());
+            // String reversed = new StringBuilder(tail).reverse().toString();
+
+            left--;
+        }
+        System.out.println(pelArr.toString());
+        return pelArr.toString();
     }
 
     public static void main(String[] args) {

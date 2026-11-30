@@ -16,36 +16,46 @@
  * Constraints
  *   1 <= s.length() <= 1,000
  *   s contains only English letters and digits.
+ *
  */
 public class LongestPalindromicSubstring {
+
+     // Approach
+     // Expand outward from each possible center while the two characters match.
+     // Keep the start and length of the longest match, then copy that substring once.
+     // O(n^2) time and O(1) extra space, excluding the returned string.
     public static String longestPalindrome(String s) {
-        // two pointers?
-        // add + 1 b4 `/ 2`?
-        if (s.length() == 1) {
-            return s;
+        int bestStart = 0;
+        int bestLength = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            // Odd palindromes center on i. Even palindromes center between i and i + 1.
+            int oddLength = expand(s, i, i);
+            int evenLength = expand(s, i, i + 1);
+            int length = Math.max(oddLength, evenLength);
+
+            if (length > bestLength) {
+                // Integer division gives the number of matching characters left of i.
+                bestStart = i - (length - 1) / 2;
+                bestLength = length;
+            }
         }
-        char[] charArray = s.toCharArray();
 
-        int half = (s.length() + 1) / 2;
-        int left = half - 1, right = half;
-        StringBuilder pelArr = new StringBuilder();
-        // babad
-        // b, a
-        while (left >= 0 && right <= s.length() - 1) {
-            pelArr.insert(0, charArray[left]);
-            pelArr.insert(pelArr.length() - 1, charArray[right]);
+        return s.substring(bestStart, bestStart + bestLength);
+    }
 
-            System.out.println(pelArr.toString());
-
-            // int half2 = (pelArr.length() + 1) / 2;
-            // String head = pelArr.substring(0, half2);
-            // String tail = pelArr.substring(half, pelArr.length());
-            // String reversed = new StringBuilder(tail).reverse().toString();
-
+    // babad
+    private static int expand(String s, int left, int right) {
+        while (left >= 0 && right < s.length()
+                && s.charAt(left) == s.charAt(right)) {
             left--;
+            right++;
         }
-        System.out.println(pelArr.toString());
-        return pelArr.toString();
+
+        // Both pointers stop outside the match, which spans left + 1 through right - 1.
+        // n   times: s.charAt(left) = s.charAt(right)
+        // n+1 times: s.charAt(left - 1) = s.charAt(right + 1)
+        return right - left - 1;
     }
 
     public static void main(String[] args) {

@@ -19,8 +19,8 @@
  */
 public class FirstOccurrence {
     public static int strStr(String haystack, String needle) {
-        // TODO: Implement your solution here.
-        throw new UnsupportedOperationException("Your turn: implement this method");
+        int idx = haystack.indexOf(needle);
+        return idx;
     }
 
     public static void main(String[] args) {

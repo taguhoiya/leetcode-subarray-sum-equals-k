@@ -30,6 +30,7 @@ public class LongestPalindromicSubstring {
 
         for (int i = 0; i < s.length(); i++) {
             // Odd palindromes center on i. Even palindromes center between i and i + 1.
+            // expand returns 0 if the even pair is out of bounds or its characters differ.
             int oddLength = expand(s, i, i);
             int evenLength = expand(s, i, i + 1);
             int length = Math.max(oddLength, evenLength);

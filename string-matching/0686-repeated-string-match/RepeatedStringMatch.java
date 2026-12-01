@@ -20,9 +20,40 @@
  *   Both strings contain only lowercase English letters.
  */
 public class RepeatedStringMatch {
+
+    // The initial guard rejects cross-boundary matches. With a = "abc" and
+    // b = "ca", it returns -1 even though two copies contain "ca".
+    // The indexOf branch returns a character offset. With a = "abc" and
+    // b = "ab", it returns 0, but the required copy count is 1.
+    // The loop keeps growing the string for impossible matches such as
+    // a = "abc" and b = "abcd", because repeating "abc" never produces a 'd'.
+    // Divide b.length() by a.length() and round up for the first check.
+    // Try one extra copy for a match that starts partway through a copy.
+    // If both checks fail, return -1.
     public static int repeatedStringMatch(String a, String b) {
-        // TODO: Implement your solution here.
-        throw new UnsupportedOperationException("Your turn: implement this method");
+        // judge if b contains a first (word and order matter)
+        if (!b.contains(a) && !a.contains(b)) {
+            return -1;
+        }
+
+        // b base
+        int bIncludingA = b.indexOf(a);
+        int count = 1;
+        String repeatedA = a;
+        if (bIncludingA >= 0) {
+            while (!repeatedA.contains(b)) {
+                count++;
+                repeatedA = a.repeat(count);
+            }
+            return count;
+        }
+
+        // a base
+        int aIncludingB = a.indexOf(b);
+        if (aIncludingB >= 0) {
+            return aIncludingB;
+        }
+        return -1;
     }
 
     public static void main(String[] args) {
